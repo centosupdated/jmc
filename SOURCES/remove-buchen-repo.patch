@@ -1,0 +1,15 @@
+diff --git a/application/org.openjdk.jmc.rcp.product/pom.xml b/application/org.openjdk.jmc.rcp.product/pom.xml
+--- a/application/org.openjdk.jmc.rcp.product/pom.xml
++++ b/application/org.openjdk.jmc.rcp.product/pom.xml
+@@ -141,11 +141,4 @@
+ 		</plugins>
+ 		<directory>../../target/</directory>
+ 	</build>
+-	<pluginRepositories>
+-		<pluginRepository>
+-			<id>buchen-maven-repo</id>
+-			<url>http://buchen.github.io/maven-repo</url>
+-			<layout>default</layout>
+-		</pluginRepository>
+-	</pluginRepositories>
+ </project>

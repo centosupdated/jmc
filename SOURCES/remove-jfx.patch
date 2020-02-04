@@ -1,0 +1,74 @@
+diff --git a/application/org.openjdk.jmc.feature.flightrecorder/feature.xml b/application/org.openjdk.jmc.feature.flightrecorder/feature.xml
+--- a/application/org.openjdk.jmc.feature.flightrecorder/feature.xml
++++ b/application/org.openjdk.jmc.feature.flightrecorder/feature.xml
+@@ -94,13 +94,6 @@
+          unpack="false"/>
+ 
+    <plugin
+-         id="org.openjdk.jmc.javafx.osgi"
+-         download-size="0"
+-         install-size="0"
+-         version="0.0.0"
+-         unpack="false"/>
+-
+-   <plugin
+          id="org.openjdk.jmc.flightrecorder.rules.extensionprovider"
+          download-size="0"
+          install-size="0"
+diff --git a/application/org.openjdk.jmc.flightrecorder.ui/META-INF/MANIFEST.MF b/application/org.openjdk.jmc.flightrecorder.ui/META-INF/MANIFEST.MF
+--- a/application/org.openjdk.jmc.flightrecorder.ui/META-INF/MANIFEST.MF
++++ b/application/org.openjdk.jmc.flightrecorder.ui/META-INF/MANIFEST.MF
+@@ -9,7 +9,6 @@
+ Require-Bundle: org.openjdk.jmc.rjmx,
+  org.openjdk.jmc.flightrecorder;visibility:=reexport,
+  org.openjdk.jmc.ui;visibility:=reexport,
+- org.openjdk.jmc.javafx.osgi,
+  org.openjdk.jmc.flightrecorder.rules,
+  org.openjdk.jmc.flightrecorder.rules.jdk,
+  org.openjdk.jmc.flightrecorder.configuration,
+diff --git a/application/pom.xml b/application/pom.xml
+--- a/application/pom.xml
++++ b/application/pom.xml
+@@ -61,12 +61,10 @@
+ 		<module>org.openjdk.jmc.feature.core</module>
+ 		<module>org.openjdk.jmc.feature.flightrecorder</module>
+ 		<module>org.openjdk.jmc.feature.flightrecorder.ext.g1</module>
+-		<module>org.openjdk.jmc.feature.flightrecorder.ext.jfx</module>
+ 		<module>org.openjdk.jmc.feature.flightrecorder.metadata</module>
+ 		<module>org.openjdk.jmc.feature.ide</module>
+ 		<module>org.openjdk.jmc.feature.ide.launch</module>
+ 		<module>org.openjdk.jmc.feature.jconsole</module>
+-		<module>org.openjdk.jmc.feature.joverflow</module>
+ 		<module>org.openjdk.jmc.feature.license</module>
+ 		<module>org.openjdk.jmc.feature.pde</module>
+ 		<module>org.openjdk.jmc.feature.rcp</module>
+@@ -75,7 +73,6 @@
+ 		<module>org.openjdk.jmc.flightrecorder.controlpanel.ui</module>
+ 		<module>org.openjdk.jmc.flightrecorder.controlpanel.ui.configuration</module>
+ 		<module>org.openjdk.jmc.flightrecorder.ext.g1</module>
+-		<module>org.openjdk.jmc.flightrecorder.ext.jfx</module>
+ 		<module>org.openjdk.jmc.flightrecorder.metadata</module>
+ 		<module>org.openjdk.jmc.flightrecorder.pde</module>
+ 		<module>org.openjdk.jmc.flightrecorder.rules.extensionprovider</module>
+@@ -85,10 +82,7 @@
+ 		<module>org.openjdk.jmc.ide.jdt</module>
+ 		<module>org.openjdk.jmc.ide.launch</module>
+ 		<module>org.openjdk.jmc.ide.ui</module>
+-		<module>org.openjdk.jmc.javafx.osgi</module>
+ 		<module>org.openjdk.jmc.jdp</module>
+-		<module>org.openjdk.jmc.joverflow</module>
+-		<module>org.openjdk.jmc.joverflow.ui</module>
+ 		<module>org.openjdk.jmc.osgi.extension</module>
+ 		<module>org.openjdk.jmc.pde</module>
+ 		<module>org.openjdk.jmc.rcp.application</module>
+diff --git a/application/tests/pom.xml b/application/tests/pom.xml
+--- a/application/tests/pom.xml
++++ b/application/tests/pom.xml
+@@ -48,7 +48,6 @@
+ 		<module>org.openjdk.jmc.greychart.test</module>
+ 		<module>org.openjdk.jmc.ide.launch.test</module>
+ 		<module>org.openjdk.jmc.jdp.test</module>
+-		<module>org.openjdk.jmc.joverflow.test</module>
+ 		<module>org.openjdk.jmc.rjmx.services.jfr.test</module>
+ 		<module>org.openjdk.jmc.rjmx.test</module>
+ 		<module>org.openjdk.jmc.ui.common.test</module>
