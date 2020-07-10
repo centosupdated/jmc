@@ -1,0 +1,15 @@
+diff -r 07b99eac9056 application/pom.xml
+--- a/application/pom.xml	Fri Apr 17 17:57:23 2020 -0400
++++ b/application/pom.xml	Fri Apr 17 17:58:31 2020 -0400
+@@ -160,11 +160,6 @@
+ 			<artifactId>flightrecorder.rules.jdk</artifactId>
+ 			<version>7.1.1</version>
+ 		</dependency>
+-		<dependency>
+-			<groupId>org.jacoco</groupId>
+-			<artifactId>jacoco-maven-plugin</artifactId>
+-			<version>0.8.3</version>
+-		</dependency>
+ 	</dependencies>
+ 	<build>
+ 		<plugins>
