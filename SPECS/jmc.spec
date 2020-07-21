@@ -1,17 +1,16 @@
 # Version
 %global major 7
-%global minor 0
-%global patchlevel 0
+%global minor 1
+%global patchlevel 1
 
 # Revision
-%global revnum 4
-
+%global revnum 5
 # set to 1 for hg snapshots, 0 for release
 %global usesnapshot 0
 
 # SNAPSHOT version
-%global hgrevhash 9871e02a9e40
-%global hgrevdate 20190528
+%global hgrevhash e67446b5fc9d
+%global hgrevdate 20200422
 
 %global tarball_name jmc7-%{hgrevhash}
 
@@ -51,37 +50,42 @@ Summary:    JDK Mission Control is a profiling and diagnostics tool
 License:    UPL
 URL:        http://openjdk.java.net/projects/jmc/
 
-Source0:    https://hg.openjdk.java.net/jmc/jmc7/archive/9871e02a9e40.tar.gz
+Source0:    https://hg.openjdk.java.net/jmc/jmc7/archive/%{hgrevhash}.tar.gz
 Source1:    %{name}.desktop
 Source2:    %{name}.1
 Source3:    symlink_libs.sh
 
 # Remove optional twitter related functionality
-Patch0:     remove-twitter.patch
+Patch0:     0-remove-twitter.patch
+# Update javamail dependency names
+Patch1:     1-fix-javamail.patch
 # Update javax dependency names to match what is found in Fedora
-Patch1:     javax.patch
+Patch2:     2-javax.patch
 # Remove maven build profiles that won't be used in local build
-Patch2:     remove-profiles.patch
+Patch3:     3-remove-profiles.patch
 # Remove localization files that currently cannot be supported
 # due to a packaging issue for Eclipse language packs
 # eclipse-nls-ja and eclipse-nls-zh
 # They currently provide multiple archs within the same package
 # and the local build system cannot fulfill dependencies from them
-Patch3:     remove-localization.patch
-# Remove optional openjfx related functionality
-Patch4:     remove-jfx.patch
+Patch4:     4-remove-localization.patch
 # Remove unused module org.openjdk.jmc.ide.jdt
-Patch5:     remove-ide-jdt.patch
+Patch5:     5-remove-ide-jdt.patch
 # Remove unused remote repository definition
-Patch6:     remove-buchen-repo.patch
+Patch6:     6-remove-buchen-repo.patch
 # Add dependency on org. hamcrest-core to provide class used in unit tests
-Patch7:     add-hamcrest.patch
+Patch7:     7-add-hamcrest.patch
 # Remove windows and mac arches
-Patch8:     remove-arch.patch
-# Updates message for Java versions that support JFR
-Patch9:     fix-jfr-message.patch
-# Fix javamail plugin listing
-Patch10:    fix-javamail.patch
+Patch8:     8-remove-arch.patch
+# Remove unnecessary dependency
+Patch9:     9-remove-jacoco-dep.patch
+# Revert downloading of flameview assets from the web
+Patch10:    10-revert-flameview.patch
+# Backport of JMC-6554 to add jvm vendor information retrieval and commercial features checks
+Patch11:    11-6554.patch
+# Backport of JMC-6692 to prevent JMC from prompting the user
+# to enable commercial features when using a JDK8 JFR-enabled JVM
+Patch12:    12-6692.patch
 
 ExclusiveArch: x86_64
 
@@ -96,6 +100,7 @@ BuildRequires:  javamail
 BuildRequires:  mvn(org.commonjava.maven.plugins:directory-maven-plugin)
 BuildRequires:  mvn(com.sun.activation:jakarta.activation)
 BuildRequires:  mvn(org.openjdk.jmc:common)
+BuildRequires:  HdrHistogram >= 2.1.11
 
 Requires:  java-openjdk >= 1:1.8
 
@@ -105,6 +110,7 @@ Requires:  osgi(org.openjdk.jmc.flightrecorder)
 Requires:  osgi(org.openjdk.jmc.flightrecorder.rules)
 Requires:  osgi(org.openjdk.jmc.flightrecorder.rules.jdk)
 Requires:  osgi(org.owasp.encoder)
+Requires:  osgi(org.hdrhistogram.HdrHistogram) >= 2.1.11
 
 Requires: gtk3
 Requires: webkitgtk4
@@ -131,6 +137,8 @@ applications running locally or deployed in production environments.
 %patch8 -p1
 %patch9 -p1
 %patch10 -p1
+%patch11 -p1
+%patch12 -p1
 
 %pom_disable_module releng
 %pom_disable_module l10n application
@@ -139,6 +147,10 @@ applications running locally or deployed in production environments.
 
 %pom_remove_plugin com.github.spotbugs:spotbugs-maven-plugin
 %pom_remove_plugin :maven-enforcer-plugin
+
+%pom_remove_plugin :jacoco-maven-plugin application/tests
+%pom_remove_plugin :jacoco-maven-plugin application/uitests
+%pom_disable_module coverage application
 
 # Info.plist are mac files and we only build for Linux
 %pom_remove_plugin name.abuchen:fix-info-plist-maven-plugin application/org.openjdk.jmc.rcp.product
@@ -180,7 +192,7 @@ install -d -m 755 %{buildroot}%{_bindir}
 ln -s %{_jmcdir}/%{name} %{buildroot}%{_bindir}/%{name}
 
 # replace jars with symlinks to installed libraries
-bash %{SOURCE3} %{buildroot}%{_jmcdir}/plugins %{_javadir} %{_jnidir} %{_javadir_maven} %{_jnidir_maven}
+bash %{SOURCE3} %{buildroot}%{_jmcdir}/plugins %{_javadir} %{_jnidir} %{_javadir_maven} %{_jnidir_maven} %{_javadir}/jmc-core
 
 # create application launcher in desktop menu
 install -d -m 755 %{buildroot}%{_datadir}/pixmaps
@@ -210,6 +222,16 @@ sed -i "/.SH FILES/a .I %{_sysconfdir}/%{name}.ini" %{buildroot}%{_mandir}/man1/
 %{_datadir}/applications/%{name}.desktop
 
 %changelog
+* Thu Apr 23 2020 Alex Macdonald <almacdon@redhat.com> - 7.1.1-5
+- Update jacoco removal patch
+* Thu Apr 23 2020 Alex Macdonald <almacdon@redhat.com> - 7.1.1-4
+- Update to latest commit e67446b5fc9d
+* Fri Apr 17 2020 Alex Macdonald <almacdon@redhat.com> - 7.1.1-3
+- include jmc-core in the directories to search in symlink_libs.sh
+* Fri Apr 17 2020 Alex Macdonald <almacdon@redhat.com> - 7.1.1-2
+- Remove jacoco from the pom and disable coverage
+* Thu Apr 16 2020 Alex Macdonald <almacdon@redhat.com> - 7.1.1-1
+- Updated to version 7.1.1
 * Thu Nov 14 2019 Jie Kang <jkang@redhat.com> - 7.0.0-4
 - Fix requires
 * Wed Nov 13 2019 Jie Kang <jkang@redhat.com> - 7.0.0-3

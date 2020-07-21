@@ -1,29 +1,31 @@
 diff --git a/application/org.openjdk.jmc.feature.rcp/feature.xml b/application/org.openjdk.jmc.feature.rcp/feature.xml
+index 1e295ca..9687dd4 100644
 --- a/application/org.openjdk.jmc.feature.rcp/feature.xml
 +++ b/application/org.openjdk.jmc.feature.rcp/feature.xml
-@@ -52,18 +52,10 @@
+@@ -51,18 +51,10 @@
+          id="org.openjdk.jmc.feature.console"
           version="0.0.0"/>
  
-    <includes
+-   <includes
 -         id="org.openjdk.jmc.feature.rcp.ja"
 -         version="0.0.0"/>
 -
--   <includes
+    <includes
           id="org.openjdk.jmc.feature.core"
           version="0.0.0"/>
  
-    <includes
+-   <includes
 -         id="org.openjdk.jmc.feature.rcp.zh_CN"
 -         version="0.0.0"/>
 -
--   <includes
+    <includes
           id="org.openjdk.jmc.feature.flightrecorder"
           version="0.0.0"/>
- 
-@@ -105,24 +97,6 @@
+@@ -104,24 +96,6 @@
+          version="0.0.0"
           unpack="false"/>
  
-    <plugin
+-   <plugin
 -         id="org.openjdk.jmc.rcp.application.ja"
 -         nl="ja_JP,ja"
 -         download-size="0"
@@ -41,7 +43,6 @@ diff --git a/application/org.openjdk.jmc.feature.rcp/feature.xml b/application/o
 -         fragment="true"
 -         unpack="false"/>
 -
--   <plugin
+    <plugin
           id="org.openjdk.jmc.rcp.intro"
           download-size="0"
-          install-size="0"

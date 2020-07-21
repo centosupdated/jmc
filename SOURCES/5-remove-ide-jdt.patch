@@ -1,4 +1,5 @@
 diff --git a/application/org.openjdk.jmc.feature.ide/feature.xml b/application/org.openjdk.jmc.feature.ide/feature.xml
+index cd3dc7e..128cd0b 100644
 --- a/application/org.openjdk.jmc.feature.ide/feature.xml
 +++ b/application/org.openjdk.jmc.feature.ide/feature.xml
 @@ -65,11 +65,4 @@
@@ -15,9 +16,10 @@ diff --git a/application/org.openjdk.jmc.feature.ide/feature.xml b/application/o
  </feature>
 \ No newline at end of file
 diff --git a/application/pom.xml b/application/pom.xml
+index d185d9d..89fd033 100644
 --- a/application/pom.xml
 +++ b/application/pom.xml
-@@ -79,7 +79,6 @@
+@@ -77,7 +77,6 @@
  		<module>org.openjdk.jmc.flightrecorder.ui</module>
  		<module>org.openjdk.jmc.greychart</module>
  		<module>org.openjdk.jmc.greychart.ui</module>
