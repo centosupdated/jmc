@@ -1,0 +1,24 @@
+diff --git a/pom.xml b/pom.xml
+--- a/pom.xml
++++ b/pom.xml
+@@ -116,20 +116,10 @@
+ 				<configuration>
+ 					<environments>
+ 						<environment>
+-							<os>win32</os>
+-							<ws>win32</ws>
+-							<arch>x86_64</arch>
+-						</environment>
+-						<environment>
+ 							<os>linux</os>
+ 							<ws>gtk</ws>
+ 							<arch>x86_64</arch>
+ 						</environment>
+-						<environment>
+-							<os>macosx</os>
+-							<ws>cocoa</ws>
+-							<arch>x86_64</arch>
+-						</environment>
+ 					</environments>
+ 				</configuration>
+ 			</plugin>
