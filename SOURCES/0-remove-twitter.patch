@@ -1,7 +1,8 @@
 diff --git a/application/org.openjdk.jmc.rjmx/META-INF/MANIFEST.MF b/application/org.openjdk.jmc.rjmx/META-INF/MANIFEST.MF
+index 775f1d8..979a323 100644
 --- a/application/org.openjdk.jmc.rjmx/META-INF/MANIFEST.MF
 +++ b/application/org.openjdk.jmc.rjmx/META-INF/MANIFEST.MF
-@@ -54,7 +54,6 @@
+@@ -57,7 +57,6 @@ Export-Package: org.openjdk.jmc.rjmx,
   org.openjdk.jmc.rjmx.triggers;
    x-friends:="org.openjdk.jmc.console.ui.notification,
     org.openjdk.jmc.alert,
@@ -10,9 +11,10 @@ diff --git a/application/org.openjdk.jmc.rjmx/META-INF/MANIFEST.MF b/application
   org.openjdk.jmc.rjmx.triggers.actions.internal;x-friends:="org.openjdk.jmc.console.ui.notification",
   org.openjdk.jmc.rjmx.triggers.condition.internal;x-friends:="org.openjdk.jmc.console.ui.notification,org.openjdk.jmc.test.jemmy",
 diff --git a/application/pom.xml b/application/pom.xml
+index 9f8783a..7aa8842 100644
 --- a/application/pom.xml
 +++ b/application/pom.xml
-@@ -50,7 +50,6 @@
+@@ -59,7 +59,6 @@
  		<module>org.openjdk.jmc.console.jconsole</module>
  		<module>org.openjdk.jmc.console.pde</module>
  		<module>org.openjdk.jmc.console.persistence</module>
@@ -20,7 +22,7 @@ diff --git a/application/pom.xml b/application/pom.xml
  		<module>org.openjdk.jmc.console.ui</module>
  		<module>org.openjdk.jmc.console.ui.diagnostic</module>
  		<module>org.openjdk.jmc.console.ui.mbeanbrowser</module>
-@@ -72,7 +71,6 @@
+@@ -81,7 +80,6 @@
  		<module>org.openjdk.jmc.feature.pde</module>
  		<module>org.openjdk.jmc.feature.rcp</module>
  		<module>org.openjdk.jmc.feature.rcp.update</module>
@@ -29,17 +31,18 @@ diff --git a/application/pom.xml b/application/pom.xml
  		<module>org.openjdk.jmc.flightrecorder.controlpanel.ui</module>
  		<module>org.openjdk.jmc.flightrecorder.controlpanel.ui.configuration</module>
 diff --git a/license/THIRDPARTYREADME.txt b/license/THIRDPARTYREADME.txt
+index 596a8db..ba7bf83 100644
 --- a/license/THIRDPARTYREADME.txt
 +++ b/license/THIRDPARTYREADME.txt
-@@ -296,191 +296,6 @@
- ARISING IN ANY WAY OUT OF THE USE OF THIS SOFTWARE, EVEN IF ADVISED
+@@ -297,187 +297,6 @@ ARISING IN ANY WAY OUT OF THE USE OF THIS SOFTWARE, EVEN IF ADVISED
  OF THE POSSIBILITY OF SUCH DAMAGE.
  
--
--%% The following notice is provided with respect to Twitter4J 4.0.7,
+ 
+-%% The following notice is provided with respect to Twitter4J v4.0.7,
 -which may be included with this product.
 -
--
+-                        Copyright 2007 Yusuke Yamamoto
+- 
 -                                 Apache License
 -                           Version 2.0, January 2004
 -                        http://www.apache.org/licenses/
@@ -215,11 +218,7 @@ diff --git a/license/THIRDPARTYREADME.txt b/license/THIRDPARTYREADME.txt
 -      incurred by, or claims asserted against, such Contributor by reason
 -      of your accepting any such warranty or additional liability.
 -
--Twitter4J SUBCOMPONENTS:
 -
--Twitter4J includes software from JSON.org to parse JSON response from the Twitter API. You can see the license term at http://www.JSON.org/license.html
--
--
- %% The following notice is provided with respect to JavaBeans Activation 
- Framework (JAF) 1.2.1, which may be included with this product.
+ %% The following notice is provided with respect to D3 v6.1.3, which may
+ be included with this product.
  
