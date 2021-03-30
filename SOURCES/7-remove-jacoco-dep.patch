@@ -1,0 +1,16 @@
+diff --git a/application/pom.xml b/application/pom.xml
+index 3f179d4..5a4add3 100644
+--- a/application/pom.xml
++++ b/application/pom.xml
+@@ -175,11 +175,6 @@
+ 			<artifactId>flightrecorder.test</artifactId>
+ 			<version>8.0.0-SNAPSHOT</version>
+ 		</dependency>
+-		<dependency>
+-			<groupId>org.jacoco</groupId>
+-			<artifactId>jacoco-maven-plugin</artifactId>
+-			<version>0.8.3</version>
+-		</dependency>
+ 	</dependencies>
+ 	<build>
+ 		<plugins>

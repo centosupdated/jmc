@@ -1,13 +1,35 @@
 diff --git a/pom.xml b/pom.xml
+index 587d175..1c7c1f1 100644
 --- a/pom.xml
 +++ b/pom.xml
-@@ -99,95 +99,6 @@
+@@ -109,95 +109,6 @@
  			<url>${snapshot.repo}</url>
  		</snapshotRepository>
  	</distributionManagement>
 -	<profiles>
 -		<profile>
--			<id>2019-03</id>
+-			<id>2020-12</id>
+-			<build>
+-				<plugins>
+-					<plugin>
+-						<groupId>org.eclipse.tycho</groupId>
+-						<artifactId>target-platform-configuration</artifactId>
+-						<version>${tycho.version}</version>
+-						<configuration>
+-							<target>
+-								<artifact>
+-									<groupId>org.openjdk.jmc</groupId>
+-									<artifactId>platform-definition-2020-12</artifactId>
+-									<version>8.0.0-SNAPSHOT</version>
+-								</artifact>
+-							</target>
+-						</configuration>
+-					</plugin>
+-				</plugins>
+-			</build>
+-		</profile>
+-		<profile>
+-			<id>2020-09</id>
 -			<activation>
 -				<activeByDefault>true</activeByDefault>
 -			</activation>
@@ -21,8 +43,8 @@ diff --git a/pom.xml b/pom.xml
 -							<target>
 -								<artifact>
 -									<groupId>org.openjdk.jmc</groupId>
--									<artifactId>platform-definition-2019-03</artifactId>
--									<version>7.0.0-SNAPSHOT</version>
+-									<artifactId>platform-definition-2020-09</artifactId>
+-									<version>8.0.0-SNAPSHOT</version>
 -								</artifact>
 -							</target>
 -						</configuration>
@@ -31,7 +53,7 @@ diff --git a/pom.xml b/pom.xml
 -			</build>
 -		</profile>
 -		<profile>
--			<id>2018-12</id>
+-			<id>2020-06</id>
 -			<build>
 -				<plugins>
 -					<plugin>
@@ -42,8 +64,8 @@ diff --git a/pom.xml b/pom.xml
 -							<target>
 -								<artifact>
 -									<groupId>org.openjdk.jmc</groupId>
--									<artifactId>platform-definition-2018-12</artifactId>
--									<version>7.0.0-SNAPSHOT</version>
+-									<artifactId>platform-definition-2020-06</artifactId>
+-									<version>8.0.0-SNAPSHOT</version>
 -								</artifact>
 -							</target>
 -						</configuration>
@@ -52,7 +74,7 @@ diff --git a/pom.xml b/pom.xml
 -			</build>
 -		</profile>
 -		<profile>
--			<id>2018-09</id>
+-			<id>2020-03</id>
 -			<build>
 -				<plugins>
 -					<plugin>
@@ -63,29 +85,8 @@ diff --git a/pom.xml b/pom.xml
 -							<target>
 -								<artifact>
 -									<groupId>org.openjdk.jmc</groupId>
--									<artifactId>platform-definition-2018-09</artifactId>
--									<version>7.0.0-SNAPSHOT</version>
--								</artifact>
--							</target>
--						</configuration>
--					</plugin>
--				</plugins>
--			</build>
--		</profile>
--		<profile>
--			<id>photon</id>
--			<build>
--				<plugins>
--					<plugin>
--						<groupId>org.eclipse.tycho</groupId>
--						<artifactId>target-platform-configuration</artifactId>
--						<version>${tycho.version}</version>
--						<configuration>
--							<target>
--								<artifact>
--									<groupId>org.openjdk.jmc</groupId>
--									<artifactId>platform-definition-photon</artifactId>
--									<version>7.0.0-SNAPSHOT</version>
+-									<artifactId>platform-definition-2020-03</artifactId>
+-									<version>8.0.0-SNAPSHOT</version>
 -								</artifact>
 -							</target>
 -						</configuration>
