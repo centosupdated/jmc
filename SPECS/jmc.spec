@@ -4,7 +4,7 @@
 %global patchlevel 1
 
 # Revision
-%global revnum 2
+%global revnum 3
 # set to 1 for snapshots, 0 for release
 %global usesnapshot 0
 
@@ -245,6 +245,9 @@ sed -i "/.SH FILES/a .I %{_sysconfdir}/%{name}.ini" %{buildroot}%{_mandir}/man1/
 %{_datadir}/applications/%{name}.desktop
 
 %changelog
+* Thu Aug 26 2021 Alex Macdonald <almacdon@redhat.com> - 8.0.1-3
+- Bump version to build with updated tycho
+
 * Wed Aug 19 2021 Alex Macdonald <almacdon@redhat.com> - 8.0.1-2
 - Re-set the buildId, buildNumber, and build.date during maven build
 
