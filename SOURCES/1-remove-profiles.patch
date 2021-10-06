@@ -1,5 +1,5 @@
 diff --git a/pom.xml b/pom.xml
-index 587d175..1c7c1f1 100644
+index 3c27d3b..22ce8b7 100644
 --- a/pom.xml
 +++ b/pom.xml
 @@ -109,95 +109,6 @@
@@ -20,7 +20,7 @@ index 587d175..1c7c1f1 100644
 -								<artifact>
 -									<groupId>org.openjdk.jmc</groupId>
 -									<artifactId>platform-definition-2020-12</artifactId>
--									<version>8.0.0-SNAPSHOT</version>
+-									<version>8.0.1-SNAPSHOT</version>
 -								</artifact>
 -							</target>
 -						</configuration>
@@ -44,7 +44,7 @@ index 587d175..1c7c1f1 100644
 -								<artifact>
 -									<groupId>org.openjdk.jmc</groupId>
 -									<artifactId>platform-definition-2020-09</artifactId>
--									<version>8.0.0-SNAPSHOT</version>
+-									<version>8.0.1-SNAPSHOT</version>
 -								</artifact>
 -							</target>
 -						</configuration>
@@ -65,7 +65,7 @@ index 587d175..1c7c1f1 100644
 -								<artifact>
 -									<groupId>org.openjdk.jmc</groupId>
 -									<artifactId>platform-definition-2020-06</artifactId>
--									<version>8.0.0-SNAPSHOT</version>
+-									<version>8.0.1-SNAPSHOT</version>
 -								</artifact>
 -							</target>
 -						</configuration>
@@ -86,7 +86,7 @@ index 587d175..1c7c1f1 100644
 -								<artifact>
 -									<groupId>org.openjdk.jmc</groupId>
 -									<artifactId>platform-definition-2020-03</artifactId>
--									<version>8.0.0-SNAPSHOT</version>
+-									<version>8.0.1-SNAPSHOT</version>
 -								</artifact>
 -							</target>
 -						</configuration>
